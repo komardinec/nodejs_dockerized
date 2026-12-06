@@ -5,7 +5,7 @@ on:
 
 jobs:
  ansible:
-    name: Main Ansible CI workflow
+    name: Main Ansible CD pipeline
     runs-on: ubuntu-latest
     steps:
       - name: Checkout directory of project 

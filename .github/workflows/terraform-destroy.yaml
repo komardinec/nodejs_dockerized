@@ -13,7 +13,7 @@ env:
 
 jobs:
   terraform-provision:
-    name: Main Terraform CI workflow
+    name: Main Terraform infra-destruction pipeline
     defaults:
       run:
         working-directory: ./terraform
