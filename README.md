@@ -29,6 +29,12 @@ NODEJS_SECRET_USER - secret username for Node.js server base auth
 NODEJS_SERVER_PORT - port for Node.js web-server
 ```
 
+Project have 4 workflows with their own purpose of infrastructure management:
+1. `Provision infrastructure on GCP using Terraform` - will accept file with providers `terraform/config.tf` and resources definition `terraform/main.tf`. Require `GCP_SERVICE_ACCOUNT_CONTENTS` variable. After workflow completion, will return encrypted Terraform state file;
+2. `Destroy infrastructure on GCP using Terraform` -  this workflow expects Terraform state file to work. If state file is present, then workflow will try to automatically destroy any infrastructure provisioned. Will return an error, if any additional changes is not present in the state file;
+3. `Set up GCP instances using Ansible with dynamic inventory` - configures provisioned compute instances. This workflow updates system, install short list of necessary packages for system administration, configure `UFW` firewall with SSH and install `Node.js` app;
+4. `Update Node.js Docker image` - CI pipeline that will build an `Docker` image on `Node.js` application and upload it to the `Docker Hub` registry.
+
 TODO:
 - ~Make names (docker, node, nginx) more conventional~
 - ~Repository should have automatic CI-pipeline, which will rebuild containers for node.js API and NGINX server, when their configuration changes (filters)~
